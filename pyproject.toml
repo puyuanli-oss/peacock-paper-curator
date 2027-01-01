@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "peacock-paper-curator"
+version = "0.1.0"
+description = "Extract page-grounded enhancer–gene evidence into PEACOCK training annotations."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["PyMuPDF>=1.24.11,<2", "openpyxl>=3.1,<4"]
+
+[project.scripts]
+peacock-curate = "peacock_curator.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.package-data]
+peacock_curator = ["data/*.zip"]
